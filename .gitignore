@@ -41,4 +41,4 @@ dist/
 run/
 tls/
 
-vendor/
+/vendor/
