@@ -85,16 +85,16 @@ func TempStoreFromString(t string) (tempStore, error) {
 }
 
 type sqliteOptions struct {
-	journalMode      journalMode
-	synchronous      synchronous
-	tempStore        tempStore
-	busyTimeout      int
-	cacheSize        int
-	foreignKeys      bool
-	maxReaderConns   int
-	queryTimeout     time.Duration
-	traceEnabled     bool
-	traceThresholdMS time.Duration
+	journalMode    journalMode
+	synchronous    synchronous
+	tempStore      tempStore
+	busyTimeout    int
+	cacheSize      int
+	foreignKeys    bool
+	maxReaderConns int
+	queryTimeout   time.Duration
+	traceEnabled   bool
+	traceThreshold time.Duration
 }
 
 type SQLiteOption func(so *sqliteOptions) error
@@ -169,7 +169,7 @@ func WithTracing(t bool) SQLiteOption {
 
 func WithTracingTimeThreshold(t time.Duration) SQLiteOption {
 	return func(o *sqliteOptions) error {
-		o.traceThresholdMS = t
+		o.traceThreshold = t
 		return nil
 	}
 }
@@ -214,7 +214,7 @@ func ensureDriver(sopts sqliteOptions, logger *slog.Logger) string {
 			}
 
 			if sopts.traceEnabled {
-				err := configureTrace(conn, logger, sopts.traceThresholdMS)
+				err := configureTrace(conn, logger, sopts.traceThreshold)
 				if err != nil {
 					return err
 				}
@@ -238,15 +238,15 @@ type SQLiteDB struct {
 
 func NewSQLiteDB(dbPath string, logger *slog.Logger, opts ...SQLiteOption) (*SQLiteDB, error) {
 	sopts := sqliteOptions{
-		journalMode:      JournalModeWAL,
-		synchronous:      SynchronousNormal,
-		tempStore:        TempStoreMemory,
-		busyTimeout:      5000,
-		cacheSize:        2000,
-		foreignKeys:      true,
-		maxReaderConns:   100,
-		queryTimeout:     10 * time.Second,
-		traceThresholdMS: 20 * time.Millisecond,
+		journalMode:    JournalModeWAL,
+		synchronous:    SynchronousNormal,
+		tempStore:      TempStoreMemory,
+		busyTimeout:    5000,
+		cacheSize:      2000,
+		foreignKeys:    true,
+		maxReaderConns: 100,
+		queryTimeout:   10 * time.Second,
+		traceThreshold: 20 * time.Millisecond,
 	}
 
 	for _, opt := range opts {
