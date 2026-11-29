@@ -1,6 +1,7 @@
 (A) Add new note button on section detail page that adds a new note with appropriate section selected +feature
 (B) Add ability to copy code blocks from rendered note
 (B) Guard against possible nil logger references +tech-debt
+(C) Add check against notes changed while user is editing +feature
 (C) Migrate away from goldmark +tech-debt
 (C) Session Manager configuration options
 (D) database CLI commands only operate on notes database -- does not update the user database.  If migrations run through cli the user database is not kept in sync. +bug
